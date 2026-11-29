@@ -62,8 +62,11 @@ rustdesk/rustdesk-server daily. Everything it adds is either a new directory
    packet. Backported the main fixes into tribixbite/webrtc
    `perf/datachannel-throughput` (about 3.7x less CPU per MB, about 3x the
    throughput in a loopback benchmark; on the phones a 64 MB P2P upload went
-   from 12.8 s to 4.8 s, level with the relay; client-patch/README.md). Next:
-   propose it to rustdesk-org/webrtc (with the user's OK).
+   from 12.8 s to 4.8 s, level with the relay; client-patch/README.md).
+   Proposed as draft https://github.com/rustdesk-org/webrtc/pull/1 (2026-11-29).
+   A replacement Android APK (upstream master with #17303 + this backport, package
+   `com.carriez.flutter_hbb`, local key) is built (client-patch/README.md
+   "Replacement build"); installing it needs the official app uninstalled.
 3. **Dependabot PRs #4–#9** (root crate: openssl, webpki, spin, sqlx 0.8,
    jsonwebtoken 10, bumpalo). Merging them makes `Cargo.lock` diverge from upstream:
    when upstream later touches the same lock lines, the daily `merge-upstream`

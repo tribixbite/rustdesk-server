@@ -42,6 +42,28 @@ binary-patched copy in place and keeps its settings. Verified 2026-11-27 (CI run
 46012040234): the CI library imports `if_indextoname`/`ioctl`; on the Saga it offered a
 `typ host` candidate and connected directly in about 1.0 s.
 
+## Replacement build (same package as the official app)
+
+Fork branch [`fork-ci/android-apk-release`](https://github.com/tribixbite/rustdesk/tree/fork-ci/android-apk-release)
+is upstream master `1210eb2` (it includes rustdesk/rustdesk#17303, the Android interface
+fix) with webrtc pinned to the throughput backport (tribixbite/webrtc `b06684b5`, proposed
+as https://github.com/rustdesk-org/webrtc/pull/1). CI run 46235953446 built it. `resign.sh`
+signs it with the local key and **keeps** the package name `com.carriez.flutter_hbb`:
+
+```sh
+gh run download 46235953446 -R tribixbite/rustdesk -n rustdesk-1.5.3-aarch64-test.apk -D build/ci-release
+client-patch/resign.sh build/ci-release/rustdesk-1.5.3-aarch64.apk rustdesk-fork-1210eb2-b06684b5-aarch64.apk
+```
+
+Result (2026-11-29): `build/rustdesk-fork-1210eb2-b06684b5-aarch64.apk`, version 1.5.3
+(code 2071), not debuggable, signer SHA-256 `c53e530a…b786`, library sha256 `d52a68c7…6d29`.
+
+Because the key differs from the official one, Android will not install it over the
+official app: uninstall the official app first (this deletes its ID, settings and login),
+install, then import the server config again and log in. Afterwards the official app's
+updates (Play Store, F-Droid, GitHub) cannot install over it either; update by building
+again from the fork. Not yet installed on any phone.
+
 ## Build (binary patch of the release)
 
 ```sh
@@ -154,4 +176,6 @@ session closed after 0.7–0.9 s with 116 bytes), and every MD5 matched.
 
 Note: `enable-webrtc` is a *local* option (`RustDesk_local.toml`); the copy only offered
 WebRTC as a controller after it was switched on in its settings screen.
-# TODO propose the three changes to rustdesk-org/webrtc (needs the maintainer's OK to post).
+Proposed as draft https://github.com/rustdesk-org/webrtc/pull/1 (2026-11-29, head `6fe1e4f3`), after a second
+review: the send-error counter was reverted (a send error ends the association, as upstream),
+and comments document wire order, cancellation and panic containment.

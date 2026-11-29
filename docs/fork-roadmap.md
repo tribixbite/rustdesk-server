@@ -43,7 +43,8 @@ rustdesk/rustdesk-server daily. Everything it adds is either a new directory
 ## Open, by priority
 
 1. **Android WebRTC fix upstream:** #17293 was closed in favour of the
-   maintainer's own https://github.com/rustdesk/rustdesk/pull/17303. Our device
+   maintainer's own https://github.com/rustdesk/rustdesk/pull/17303, merged
+   2026-11-28 13:04 UTC (after 1.5.3; no release carries it yet). Our device
    check of it shows host candidates gathered (docs/upstream/README.md); a direct
    session on one subnet is still to be shown. Once a release has it, the
    client-patch copy is no longer needed. The patch in
